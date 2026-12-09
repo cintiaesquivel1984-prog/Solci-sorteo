@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinamicas Solci Beauty</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#fff5f8;color:#333;padding:20px}
+.top{font-size:12px;text-align:center;color:#888}
+h1{text-align:center;font-size:32px}
+h1 span{color:#ec4899}
+.sub{text-align:center;color:#666;font-size:14px}
+.card{background:white;border-radius:20px;padding:20px;max-width:500px;margin:20px auto;box-shadow:0 5px 20px #0001;text-align:center}
+.pink{background:#ec4899;color:white;border:none;padding:15px;width:100%;border-radius:30px;font-size:16px;font-weight:bold;cursor:pointer}
+.white{background:white;color:#333;border:1px solid #ddd;padding:12px;width:100%;border-radius:30px;margin-top:10px}
+.price{font-size:28px;font-weight:bold}
+.alias{background:#fff0f5;padding:12px;border-radius:12px;margin:10px 0}
+input{width:100%;padding:12px;margin:8px 0;border-radius:12px;border:1px solid #ddd}
+.persona{background:#fff0f5;padding:10px;border-radius:12px;margin:5px 0;text-align:left}
+</style>
+</head>
+<body>
+<p class="top">♫ SORTEO EN TIKTOK</p>
+<h1>Dinámicas <span>Solci Beauty</span> 💖</h1>
+<p class="sub">Anotate pagando por transferencia, esperá la aprobación y mirá la ruleta girar en vivo.</p>
+<div class="card">
+<h2>🎄 Sorteo a elección - Bolsita Arbolito 🎄</h2>
+<p>✨ 1 AFORTUNADA SE LLEVA TODO + ENVÍO GRATIS ✨</p>
+<p>❤️ <b id="count">0</b> participantes confirmados</p>
+<p>🎟️ Cupo: 15 lugares - ¡Solo 15 afortunadas!</p>
+<p>🚚 La bendecida tiene ENVÍO GRATIS</p>
+<div class="price">$2000 <span style="font-size:14px;font-weight:normal">por ticket</span></div>
+<div class="alias">Alias: <b>solcibeauty</b><br>¡Copialo y transferí!</div>
+<p>1. Transferí $2000 a <b>solcibeauty</b><br>2. Mandá comprobante al WhatsApp<br>3. Completá el formulario</p>
+<a href="https://wa.me/541128514386?text=Hola%20Solci!%20Te%20mando%20el%20comprobante%20del%20sorteo" target="_blank"><button class="pink" style="background:#25D366">📱 Mandar comprobante por WhatsApp</button></a>
+</div>
+<div class="card">
+<h3>Quiero participar</h3>
+<input id="nombre" placeholder="Tu nombre completo">
+<input id="insta" placeholder="Tu Instagram / TikTok">
+<input id="cant" type="number" placeholder="¿Cuántos tickets? Ej: 1" value="1">
+<button class="pink" onclick="anotarse()">¡ANOTARME! 💖</button>
+<p style="font-size:12px;color:#888">Quedás en lista hasta que Solci verifique tu pago.</p>
+</div>
+<div class="card">
+<h3>🎡 Ruleta en vivo</h3>
+<div style="font-size:80px">🎡</div>
+<h2 id="ganador">¿Quién gana?</h2>
+<button class="white" onclick="sortear()">🎲 Girar ruleta (Solo Organizadora)</button>
+</div>
+<div class="card">
+<h3>Participantes confirmados</h3>
+<div id="lista"><p>Todavía no hay participantes. ¡Sé la primera!</p></div>
+</div>
+<script>
+let participantes = JSON.parse(localStorage.getItem('solci')||'[]');
+function mostrar(){
+document.getElementById('count').innerText = participantes.length;
+document.getElementById('lista').innerHTML = participantes.length ? participantes.map(p=>`<div class="persona">💖 <b>${p.nombre}</b> - @${p.insta} - ${p.cant} ticket/s ✅</div>`).join('') : '<p>Todavía no hay participantes.</p>';
+}
+function anotarse(){
+let n=document.getElementById('nombre').value;
+let i=document.getElementById('insta').value;
+let c=document.getElementById('cant').value||1;
+if(!n||!i){alert('Completá nombre e Instagram');return;}
+if(participantes.length>=15){alert('CUPO COMPLETO');return;}
+participantes.push({nombre:n,insta:i,cant:c});
+localStorage.setItem('solci',JSON.stringify(participantes));
+mostrar();
+alert('¡Anotada! Mandá el comprobante por WhatsApp.');
+window.open('https://wa.me/541128514386?text=Hola%20Solci!%20Soy%20'+n+'%20me%20anoté','_blank');
+}
+function sortear(){
+if(participantes.length==0){alert('No hay participantes');return;}
+let g=participantes[Math.floor(Math.random()*participantes.length)];
+document.getElementById('ganador').innerText='🎉 GANADORA: '+g.nombre+' 🎉';
+}
+mostrar();
+</script>
+</body>
+</html>
